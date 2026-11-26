@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.17
+
+- Update
+
 ## 0.1.16
 
 - New icon. Market prices skills describe the Market tab's data. Tool list and character dossier match the current MCP.
