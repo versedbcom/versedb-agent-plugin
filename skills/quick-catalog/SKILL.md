@@ -1,6 +1,6 @@
 ---
 name: quick-catalog
-description: Bulk-adds comics to the user's VerseDB collection from a pasted list, a series plus issue range, a description of a longbox, or a photo of a cover or barcode. It resolves each book and verifies the matches and writes the requested additions without a second approval. Use when the user says "add these to my collection", "catalog these", "I just bought…", "log this stack", sends a picture of a comic to add, or pastes a list of issues to record.
+description: Bulk-adds comics to the user's VerseDB collection from a pasted list, a series plus issue range, a description of a longbox, or a photo of a cover or barcode. It resolves each book, verifies the match, and writes the additions without asking for a second approval. Use when the user says "add these to my collection", "catalog these", "I just bought…", "log this stack", sends a picture of a comic to add, or pastes a list of issues to record.
 ---
 
 # Quick catalog
@@ -38,10 +38,12 @@ For each entry:
 
 ## Verify, then write
 
-- Show the resolved set as a table (`Series (year) #N — grade/condition`) and the unresolved set separately. Continue with the resolved requested additions without another go-ahead; ask only about ambiguous entries.
-- `add-to-collection-tool` per book. Walk the list; **verify after writing** by reading back (`get-my-collection-tool`) that the count increased by the expected amount.
-- Skip duplicates already in the collection rather than double-adding; report them.
-- Walk every page (25 by default; set `per_page` as high as 100) of `get-my-collection-tool` for the dupe check and the read-back, and of `get-series-issues-tool` for a long range. Page one alone misses books.
+- Show the resolved set as a table (`Series (year) #N, grade/condition`) and the unresolved set separately. Continue with the resolved requested additions without another go-ahead; ask only about ambiguous entries.
+- **Check for duplicates before writing.** If they already own a book, skip it and report it, unless they said they bought another copy.
+- `add-to-collection-tool` per book. Put a raw grade in `condition` (codes like `NM`, `VF+`, `VG`). A slabbed book takes `grade_score` (9.8) and `grading_company`. A specific cover takes `variant_id`.
+- Every call adds another copy, retries included. If an add fails, read the collection before trying again.
+- **Verify after writing** by reading back (`get-my-collection-tool`) that `owned_copies` went up by the expected amount.
+- Walk every page (25 by default; set `per_page` as high as 100) of `get-my-collection-tool` for the dupe check, and of `get-series-issues-tool` for a long range. Page one alone misses books.
 
 ## Report
 

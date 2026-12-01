@@ -10,8 +10,8 @@ Keep the user current on the ongoing series they follow. The whole VerseDB MCP i
 ## Where they stand
 
 - `get-my-pull-list-tool` lists the series they follow. Walk every page (25 by default; set `per_page` as high as 100), or series go missing.
-- `get-upcoming-releases-tool` with `pull_list_only: true` returns only what's shipping for series on their active pull list. Walk its pages too (50 by default, up to 100); a busy week runs past one.
-- `get-series-progress-tool`, run per followed series, flags where they've fallen behind (issues out but unread).
+- `get-upcoming-releases-tool` with `pull_list_only: true` returns only what's shipping for series on their active pull list. It looks 14 days ahead by default. Set `days: 7` for "this week", or up to 60 for further out. Walk its pages too (50 by default, up to 100); a busy week runs past one.
+- `get-series-progress-tool` (`show_unread: true`) for each followed series shows what has shipped but isn't read yet.
 
 ## What to surface
 
@@ -21,4 +21,4 @@ Keep the user current on the ongoing series they follow. The whole VerseDB MCP i
 
 ## Present it
 
-Lead with "Coming up" (dated), then "Catch up" (behind count per series), then "Consider adding". List dates, series, and issue numbers. Execute requested adds, removals and mark-read changes after resolving the targets, without a second confirmation, and report what changed. Planning-only requests do not write.
+Lead with "Coming up" (dated), then "Catch up" (behind count per series), then "Consider adding". List dates, series, and issue numbers. If you made changes, report what changed.

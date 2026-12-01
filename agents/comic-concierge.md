@@ -35,12 +35,12 @@ For requested destructive or bulk writes (removing items, deleting a list, marki
 
 ## Things that will bite you
 
-- **Pro gating:** the entire VerseDB MCP requires a Pro subscription, every tool including search and browse. If a call fails with an auth/subscription error (`pro_required` / HTTP 402), tell the user the MCP needs Pro rather than retrying.
+- **Pro gating:** the entire VerseDB MCP requires a Pro subscription, every tool including search. If a call fails with an auth/subscription error (`pro_required` / HTTP 402), tell the user the MCP needs Pro rather than retrying.
 - **Reviews:** 1–5 stars in half-star increments, one review per issue per user. Check `get-my-reviews-tool` first. If a review already exists, use `update-review-tool` with its `review_id`, not `review-issue-tool`. A whole series takes a stars-only rating (`rate-series-tool`, no text); rating it again just changes the rating.
 - **A list holds any mix of types.** `create-list-tool` takes no type, and `add-list-item-tool` needs an `entity_type` per item saying what that item is. A few older lists are still pinned to one kind (issues, series, characters, creators, story arcs, or teams); `open-list-to-any-type-tool` lifts that, one-way. Smart lists are built from a rule; `stop-list-rule-updates-tool` freezes their current items so they can be edited by hand (also one-way). Issue items take an optional `variant_id` on `add-list-item-tool` (issues only, and the variant must belong to the issue). Omit it unless the user means one specific cover; without it the item is "any cover", and both can coexist on the list.
 - **Pagination** defaults to 25 per page (upcoming releases: 50); set `per_page` as high as 100. For "everything in this run" walk the pages; don't assume page one is complete. `search-tool` doesn't page: raise `limit` (up to 50) or narrow the query.
 - **Key issues** live on the issue: `get-tool` (`type: issue`) returns `key_issue_reasons`. `get-key-issue-reasons-tool` only searches the reason names.
-- **Market prices** are grade-dependent — always state the grade a value corresponds to, and note prices are estimates with sale dates.
+- **Market prices** are grade-dependent. Always state the grade a value corresponds to, and note prices are estimates with sale dates.
 
 ## Resources and prompts
 

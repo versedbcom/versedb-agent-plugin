@@ -20,8 +20,8 @@ Start with `get-my-collection-tool`. Its `summary` covers the whole collection, 
 ## Gaps
 
 For series the user collects:
-- `get-series-issues-tool` lists the full run; diff against owned issues to find missing numbers.
-- Use `get-series-progress-tool` for reading completion alongside ownership completion ("you own 18/22, have read 12").
+- `get-series-issues-tool` lists the full run (walk every page); diff against owned issues to find missing numbers.
+- Use `get-series-progress-tool` (`show_unread: true` for the unread list) for reading completion alongside ownership completion ("you own 18/22, have read 12").
 - Surface the cheapest gaps to close first (cross-reference `get-market-prices-tool`).
 
 ## Key issues held
@@ -30,6 +30,6 @@ Call `get-tool` (`type: issue`) on owned books and read `key_issue_reasons` to h
 
 ## Present it
 
-Lead with the headline (total value, # of series, % read), then sections: Most valuable · Run gaps · Key issues · Suggested next read. Offer to save a "missing issues" list (`create-list-tool`, then `add-list-item-tool`) or add the gaps to their pull list.
+Lead with the headline (total value, # of series, % read), then sections: Most valuable · Run gaps · Key issues · Suggested next read. Offer to save a "missing issues" list (`create-list-tool`, then `add-list-item-tool`) to hunt the gaps. A series they're still reading that's ongoing can go on their pull list (`add-to-pull-list-tool`).
 
 The server ships a `collection-analysis-prompt` prompt; prefer it when the user wants a broad overview rather than a specific cut.
