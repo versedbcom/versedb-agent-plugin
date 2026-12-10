@@ -26,11 +26,11 @@ If the user names only a Title with several volumes, list the candidate volumes 
 2. Order by in-story chronology: issue number within a volume. For arcs and crossovers, follow the arc's own `issue_order` from `get-tool` (`type: story_arc`). Prologues go first and epilogues last. Issues marked `is_tie_in` are optional.
 3. Walk every page (25 by default; set `per_page` as high as 100) so long runs aren't truncated.
 
+For a straight start-to-finish path, the server's `reading-order-prompt` prompt does this for you; prefer it.
+
 ## Present it
 
 - A numbered list, each line `Series (year) #N` plus a one-line note taken from the issue's `solicitation` when it has one. The MCP carries no plot summaries, so leave the note off rather than writing one from memory. Mark key issues (1st appearance, death, origin) inline.
 - List the tie-ins (`is_tie_in`) separately from the main reading order.
 - If the run is long, offer the collected-edition path (which trades to buy) as an alternative to single issues.
 - End by offering to save the order as a list (`create-list-tool`, then `add-list-item-tool`) or add the issues to their pull list / collection.
-
-The server ships a `reading-order-prompt` prompt; prefer it for a straight start-to-finish path.

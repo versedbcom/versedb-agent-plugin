@@ -9,7 +9,7 @@ Turn a user's collection into something they can act on: what it's worth, where 
 
 ## Pull the collection
 
-Start with `get-my-collection-tool`. Its `summary` covers the whole collection, so you don't need every page for the totals. Walk every page (25 by default; set `per_page` as high as 100) before listing books, or the per-book sections come out short.
+For a broad overview rather than a specific cut, the server's `collection-analysis-prompt` prompt fits better. Otherwise start with `get-my-collection-tool`. Its `summary` covers the whole collection, so you don't need every page for the totals. Walk every page (25 by default; set `per_page` as high as 100) before listing books, or the per-book sections come out short.
 
 ## Value
 
@@ -22,7 +22,7 @@ Start with `get-my-collection-tool`. Its `summary` covers the whole collection, 
 For series the user collects:
 - `get-series-issues-tool` lists the full run (walk every page); diff against owned issues to find missing numbers.
 - Use `get-series-progress-tool` (`show_unread: true` for the unread list) for reading completion alongside ownership completion ("you own 18/22, have read 12").
-- Surface the cheapest gaps to close first (cross-reference `get-market-prices-tool`).
+- Surface the cheapest gaps to close first (cross-reference `get-market-prices-tool` at the grade they usually buy, and say which grade).
 
 ## Key issues held
 
@@ -31,5 +31,3 @@ Call `get-tool` (`type: issue`) on owned books and read `key_issue_reasons` to h
 ## Present it
 
 Lead with the headline (total value, # of series, % read), then sections: Most valuable · Run gaps · Key issues · Suggested next read. Offer to save a "missing issues" list (`create-list-tool`, then `add-list-item-tool`) to hunt the gaps. A series they're still reading that's ongoing can go on their pull list (`add-to-pull-list-tool`).
-
-The server ships a `collection-analysis-prompt` prompt; prefer it when the user wants a broad overview rather than a specific cut.

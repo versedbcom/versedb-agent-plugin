@@ -10,12 +10,12 @@ The MCP itself connects at `https://versedb.com/mcp/api`. Installing the plugin 
 
 ### Agents
 
-- `comic-concierge` is the general-purpose helper. It understands how Titles, Series, and Issues relate, searches before it fetches, and asks before writing anything to your account.
+- `comic-concierge` is the general-purpose helper. It understands how Titles, Series, and Issues relate, searches before it fetches, and makes the changes you ask for, then reads them back to confirm.
 - `comic-researcher` is read-only and meant for bigger questions that touch a lot of entities, like tracing a character across eras, mapping out a crossover, or surveying a creator's influence. It comes back with a written report and its sources.
 
 ### Skills
 
-- `reading-order` works out the chronological order for a character, arc, event, creator run, or series.
+- `reading-order` works out the chronological order for a character, story arc, crossover, creator run, or series.
 - `collection-insights` looks at collection value, gaps in your runs, reading progress, and the key issues you own.
 - `discover-comics` pulls recommendations from trending titles, key issues, and reviews.
 - `pull-list-planner` handles upcoming releases, catching up, and tidying your pull list.
