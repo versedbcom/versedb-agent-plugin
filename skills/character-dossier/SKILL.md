@@ -11,7 +11,7 @@ The VerseDB MCP is Pro-only, every tool including search. If a call returns an a
 
 ## Resolve the character
 
-`search-tool` (`type: character`) first. Common names collide across publishers and legacies (think of all the Robins, or the various Captain Marvels). When several strong matches come back, show them with publisher/universe and let the user pick. Then `get-tool` (`type: character`) for the core record.
+`search-tool` (`type: character`) first. Common names collide across publishers and legacies (think of all the Robins, or the various Captain Marvels). When several strong matches come back, show them with their real names and appearance counts and let the user pick. Character results don't name a publisher or universe; take those from the character's series and story arcs. Then `get-tool` (`type: character`) for the core record.
 
 ## Build the dossier
 
@@ -26,7 +26,7 @@ The character record gives powers, alter ego, `teams`, and appearance counts. It
 ## Present it
 
 Structure it so it scans:
-1. **Who:** one paragraph on publisher, universe, alter ego, and debut year.
+1. **Who:** one paragraph on alter ego, debut year, and the publisher and universe their series and story arcs show.
 2. **Key issues:** bulleted, each as `Series (year) #N (id)` with its significance, ordered by importance (1st appearance first). Flag which are expensive, cross-referencing `get-market-prices-tool` only if the user cares about value, and state the grade each price is for.
 3. **Affiliations:** teams and universe.
 4. **Defining stories:** arcs and crossovers, in suggested reading order.

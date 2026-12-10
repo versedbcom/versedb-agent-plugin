@@ -1,6 +1,6 @@
 ---
 name: discover-comics
-description: Recommends comics to read or buy from VerseDB, drawing on trending titles, key issues, and well-reviewed books, tuned to a genre, character, creator, or the user's tastes, and can save the picks to a list. Use when the user asks "what should I read", "what's popular", "recommend something like X", "what's hot right now", or "find me good X comics".
+description: Recommends comics to read or buy from VerseDB, drawing on top-rated series, key issues, and well-reviewed books, tuned to a genre, character, creator, or the user's tastes, and can save the picks to a list. Use when the user asks "what should I read", "what's popular", "recommend something like X", "what's hot right now", or "find me good X comics".
 ---
 
 # Discover comics
@@ -11,7 +11,7 @@ The VerseDB MCP is Pro-only, every tool including search. If a call returns an a
 
 ## Gather signal
 
-Pull from several sources and balance them; don't lean on one. Start with `get-trending-tool`: `top_rated`, `most_reviewed`, or `recent_popular` for series that started in the last two years. It ranks on member ratings, not sales. Once you have a shortlist, check each series with `get-community-reviews-tool` (`series_id`) for the most-liked member reviews, and quote them as readers' opinions, not fact. For historically significant books, read `key_issue_reasons` on candidate issues with `get-tool` (`type: issue`). When the user anchors on a creator, character, or publisher ("more like Saga", "anything by Tom King"), go straight to `search-tool` with the matching `type` (`creator`, `character`, `publisher`, `series`).
+Pull from several sources and balance them; don't lean on one. Start with `get-trending-tool`, which returns the top-rated series. It ranks on member ratings, not sales, and `ratings_count` says how many members rated each. Once you have a shortlist, check each series with `get-community-reviews-tool` (`series_id`) for the most-liked member reviews, and quote them as readers' opinions, not fact. For historically significant books, read `key_issue_reasons` on candidate issues with `get-tool` (`type: issue`). When the user anchors on a creator, character, or publisher ("more like Saga", "anything by Tom King"), go straight to `search-tool` with the matching `type` (`creator`, `character`, `publisher`, `series`).
 
 Walk every page of any list you pull before ranking (25 by default; set `per_page` as high as 100); a truncated set skews the picks. `search-tool` doesn't page, so raise its `limit` (up to 50) or narrow the query. `get-trending-tool` doesn't page either; its `limit` goes up to 20.
 
