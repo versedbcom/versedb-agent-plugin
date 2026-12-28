@@ -13,7 +13,7 @@ For a broad overview rather than a specific cut, the server's `collection-analys
 
 ## Value
 
-- `summary.total_estimated_value` adds up the values the user recorded on their copies, the same figure the site shows as Market Value. `copies_with_estimated_value` says how many copies that covers. Say so plainly: it's their number, not an appraisal.
+- `summary.total_estimated_value` adds up the values the user recorded on their copies, the figure their collection stats show as Your value. The stats' Market value is a different figure, worked out from recorded sales. `copies_with_estimated_value` says how many copies that covers. Say so plainly: it's their number, not an appraisal.
 - For copies with no recorded value (or the notable ones), call `get-market-prices-tool`. Prices are **grade-dependent**: match each value to the grade/condition recorded on the collection item, and state that grade. Never quote a bare number.
 - Report total estimated value, the top N most valuable books, and any notable movers (the tool gives each grade's trend and its last sale date). Flag that values are estimates, not guarantees.
 
