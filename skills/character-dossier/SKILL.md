@@ -26,7 +26,7 @@ The character record gives powers, alter ego, `teams`, and appearance counts. It
 ## Present it
 
 Structure it so it scans:
-1. **Who:** one paragraph on alter ego, debut year, and the publisher and universe their series and story arcs show.
+1. **Who:** one paragraph on alter ego and the publisher and universe their series and story arcs show.
 2. **Key issues:** bulleted, each as `Series (year) #N (id)` with its significance, ordered by importance (1st appearance first). Flag which are expensive, cross-referencing `get-market-prices-tool` only if the user cares about value, and state the grade each price is for.
 3. **Affiliations:** teams and universe.
 4. **Defining stories:** arcs and crossovers, in suggested reading order.

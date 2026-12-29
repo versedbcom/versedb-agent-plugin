@@ -1,6 +1,6 @@
 ---
 name: collection-insights
-description: Analyzes the user's VerseDB comic collection - total and per-issue market value, run gaps (missing issues in series they own), reading progress, and which key issues they hold. Use when the user asks "what's my collection worth", "what am I missing", "analyze my collection", "what should I read next from what I own", or "what are my most valuable books".
+description: Analyzes the user's VerseDB comic collection - the total value they recorded, market prices per issue, run gaps (missing issues in series they own), reading progress, and which key issues they hold. Use when the user asks "what's my collection worth", "what am I missing", "analyze my collection", "what should I read next from what I own", or "what are my most valuable books".
 ---
 
 # Collection insights
@@ -9,7 +9,7 @@ Turn a user's collection into something they can act on: what it's worth, where 
 
 ## Pull the collection
 
-For a broad overview rather than a specific cut, the server's `collection-analysis-prompt` prompt fits better. Otherwise start with `get-my-collection-tool`. Its `summary` covers the whole collection, so you don't need every page for the totals. Walk every page (25 by default; set `per_page` as high as 100) before listing books, or the per-book sections come out short.
+For a broad overview rather than a specific cut, the server's `collection-analysis-prompt` prompt fits better. Otherwise start with `get-my-collection-tool`. Its `summary` covers the whole collection, so you don't need every page for the totals. Walk every page (25 by default; set `per_page` as high as 100, though a user with custom fields gets at most 10) before listing books, or the per-book sections come out short.
 
 ## Value
 

@@ -10,12 +10,12 @@ Keep the user current on the ongoing series they follow. The whole VerseDB MCP i
 ## Where they stand
 
 - `get-my-pull-list-tool` lists the series they follow. Walk every page (25 by default; set `per_page` as high as 100), or series go missing.
-- `get-upcoming-releases-tool` with `pull_list_only: true` returns only what's shipping for series on their pull list, paused and canceled pulls included. It looks 14 days ahead by default. Set `days: 7` for "this week", or up to 60 for further out. Walk its pages too (50 by default, up to 100); a busy week runs past one.
+- `get-upcoming-releases-tool` with `pull_list_only: true` returns what ships, or reaches its final order cutoff, in the window for series on their pull list, paused and canceled pulls included. It looks 14 days ahead by default. Set `days: 7` for "this week", or up to 60 for further out. Walk its pages too (50 by default, up to 100); a busy week runs past one.
 - `get-series-progress-tool` (`show_unread: true`) for each followed series shows what has shipped but isn't read yet.
 
 ## What to surface
 
-1. **What's coming:** upcoming issues for followed series, by date. Group by week, and note key issues (`key_issue_reasons` from `get-tool` (`type: issue`)) and finales.
+1. **What's coming:** upcoming issues for followed series, by date. Group by week, and note key issues (`key_issue_reasons` from `get-tool` (`type: issue`)).
 2. **Catch up:** followed series with shipped-but-unread issues. When the user asks to mark resolved issues read, call `mark-issue-read-tool` without a second confirmation. Do not infer that an unread issue has been read from a planning-only request.
 3. **What to add:** suggest new ongoings via `get-trending-tool` and `search-tool` (`type: series`), filtered to series they don't already follow and matched to the creators and genres in their current pulls. When the request includes updating pulls, add with `add-to-pull-list-tool` and prune dead or ended series with `remove-from-pull-list-tool` without another confirmation. For planning-only requests, report recommendations without writing.
 

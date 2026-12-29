@@ -40,10 +40,10 @@ For each entry:
 
 - Show the resolved set as a table (`Series (year) #N, grade/condition`) and the unresolved set separately. Continue with the resolved requested additions without another go-ahead; ask only about ambiguous entries.
 - **Check for duplicates before writing.** If they already own a book, skip it and report it, unless they said they bought another copy.
-- `add-to-collection-tool` per book. Put a raw grade in `condition` (codes like `NM`, `VF+`, `VG`). A slabbed book takes `grade_score` (9.8) and `grading_company`. A specific cover takes `variant_id`.
+- `add-to-collection-tool` per book. Put a raw grade in `condition` (codes like `NM`, `VF+`, `VG`). A number (9.4) goes in `grade_score` and sets the condition. A slabbed book takes `grading_company` too. A specific cover takes `variant_id`.
 - Every call adds another copy, retries included. If an add fails, read the collection before trying again.
 - **Verify after writing** by reading back (`get-my-collection-tool`) that `owned_copies` went up by the expected amount.
-- Walk every page (25 by default; set `per_page` as high as 100) of `get-my-collection-tool` for the dupe check, and of `get-series-issues-tool` for a long range. Page one alone misses books.
+- Walk every page (25 by default; set `per_page` as high as 100, though a user with custom fields gets at most 10 copies) of `get-my-collection-tool` for the dupe check, and of `get-series-issues-tool` for a long range. Page one alone misses books.
 
 ## Report
 

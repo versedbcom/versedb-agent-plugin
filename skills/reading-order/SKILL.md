@@ -23,7 +23,7 @@ If the user names only a Title with several volumes, list the candidate volumes 
 ## Order it
 
 1. Pull the issue set for the resolved entity.
-2. Order by in-story chronology: issue number within a volume. For arcs and crossovers, follow the arc's own `issue_order` from `get-tool` (`type: story_arc`). Prologues go first and epilogues last. Issues marked `is_tie_in` are optional.
+2. Order by in-story chronology: issue number within a volume. For arcs and crossovers, follow the `reading_order` from `get-tool` (`type: story_arc`), each entry with its `order`. Prologues go first and epilogues last. Issues marked `is_tie_in` are optional.
 3. Walk every page (25 by default; set `per_page` as high as 100) so long runs aren't truncated.
 
 For a straight start-to-finish path, the server's `reading-order-prompt` prompt does this for you; prefer it.
