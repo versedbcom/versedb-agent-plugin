@@ -10,7 +10,7 @@ Keep the user current on the ongoing series they follow. The whole VerseDB MCP i
 ## Where they stand
 
 - `get-my-pull-list-tool` lists the series they follow. Walk every page (25 by default; set `per_page` as high as 100), or series go missing.
-- `get-upcoming-releases-tool` with `pull_list_only: true` returns what ships, or reaches its final order cutoff, in the window for series on their pull list, paused and canceled pulls included. It looks 14 days ahead by default. Set `days: 7` for "this week", or up to 60 for further out. Walk its pages too (50 by default, up to 100); a busy week runs past one.
+- `get-upcoming-releases-tool` with `pull_list_only: true` returns what ships, or reaches its final order cutoff, in the window for series on their pull list, paused and canceled pulls included. It looks 14 days ahead by default. Set `days: 7` for "this week", or up to 60 for further out. Walk its pages too (50 by default, up to 100); a busy week runs past one. The user's saved languages and genres filter the results, so a followed book can be missing; if one they expect isn't there, say that may be why. Without `pull_list_only` you get comics only, so set `medium` for manga and the rest.
 - `get-series-progress-tool` (`show_unread: true`) for each followed series shows what has shipped but isn't read yet.
 
 ## What to surface

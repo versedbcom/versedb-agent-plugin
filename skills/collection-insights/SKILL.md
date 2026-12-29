@@ -30,4 +30,4 @@ Call `get-tool` (`type: issue`) on owned books and read `key_issue_reasons` to h
 
 ## Present it
 
-Lead with the headline (total value, # of series, % read), then sections: Most valuable · Run gaps · Key issues · Suggested next read. Offer to save a "missing issues" list (`create-list-tool`, then `add-list-item-tool`) to hunt the gaps. A series they're still reading that's ongoing can go on their pull list (`add-to-pull-list-tool`).
+Lead with the headline (total value, # of series, % read), then sections: Most valuable · Run gaps · Key issues · Suggested next read. Offer to save a "missing issues" list (`create-list-tool`, then `add-list-item-tool`) to hunt the gaps. Lists are public by default; tell them, and pass `is_private: true` if they don't want theirs seen. A series they're still reading that's ongoing can go on their pull list (`add-to-pull-list-tool`).

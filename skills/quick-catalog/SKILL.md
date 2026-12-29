@@ -10,7 +10,7 @@ Get a stack of comics into the user's collection, matched correctly, asking as f
 ## Parse the input
 
 Input arrives as one of:
-- A **list** of books ("Saga #1–6, Batman 2016 #50, Immortal Hulk #1").
+- A **list** of books ("Amazing Spider-Man 1963 #1–6, Batman 2016 #50, Immortal Hulk #1").
 - A **series + range** ("all of The Department of Truth").
 - A **loose description** the user types or dictates from a longbox.
 - A **photo** of a comic (or several): a cover shot, or a close-up of the barcode.
@@ -29,8 +29,8 @@ Tell the user what you read from the image, and ask them to fill in anything the
 ## Match before you write
 
 For each entry:
-1. `search-tool` (`type: issue`) (or `search-tool` (`type: series`) → `get-series-issues-tool` for a range) to find candidates.
-2. Pick the match only when it's unambiguous (right series volume by **publisher + year**, right issue number). Watch the data-model traps:
+1. `search-tool` (`type: series`) on the series name, with `start_year` if you have it, then `get-series-issues-tool` to find the number. Don't search issues for "Amazing Spider-Man #1": `type: issue` matches only the issue's own title ("Duel To The Death With The Vulture"), never the series name or number.
+2. Pick the match only when it's unambiguous (right series volume by **publisher + year**, right issue number). Series results give the year but no publisher; read that off `get-tool` (`type: series`). Watch the data-model traps:
    - The same Title has many **volumes**, so "Batman #50" is meaningless without the year/volume.
    - **Variants** are distinct from the base issue, so match the printing the user means; ask if unclear.
    - `#0`, `#-1`, decimal (`#1.1`), and annuals are real, separate issues.
@@ -49,4 +49,4 @@ For each entry:
 
 Summarize: added N, skipped M dupes, K still need the user's input. For the leftovers, give the candidate options so the next round takes one reply.
 
-Offer to record grades/conditions you didn't have, or to start a want-list (`create-list-tool`) for anything they don't own yet. If they're hunting a specific cover, include its `variant_id` on `add-list-item-tool`; leave it off when any printing will do.
+Offer to record grades/conditions you didn't have, or to start a want-list (`create-list-tool`) for anything they don't own yet. New lists are public, so say that when you offer and pass `is_private: true` if they'd rather keep it to themselves. If they're hunting a specific cover, include its `variant_id` on `add-list-item-tool`; leave it off when any printing will do.

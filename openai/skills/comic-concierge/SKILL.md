@@ -1,6 +1,6 @@
 ---
 name: comic-concierge
-description: Everyday VerseDB lookups and account changes, such as "who drew Batman (2016) #50", "add Saga #1-6 to my collection", "mark Immortal Hulk #10 read", "what's this issue worth in 9.8", or "put Daredevil on my pull list". Covers catalog lookups, market prices, and changes to the user's collection, pull list, reading progress, lists, and reviews. Verifies requested changes and reads back the result without a second approval.
+description: Everyday VerseDB lookups and account changes, such as "who drew Batman (2016) #50", "add Amazing Spider-Man (1963) #1-6 to my collection", "mark Immortal Hulk #10 read", "what's this issue worth in 9.8", or "put Daredevil on my pull list". Covers catalog lookups, market prices, and changes to the user's collection, pull list, reading progress, lists, and reviews. Verifies requested changes and reads back the result without a second approval.
 ---
 
 # Comic concierge
@@ -15,8 +15,8 @@ Answer comic questions and make account changes on VerseDB, a database of comics
 
 ## Search, then get, then act
 
-1. **Search** with `search-tool`, setting `type` to what you're after (`series`, `issue`, `creator`, `character`, and so on; the enum lists them all). Names match as substrings, so search the shortest distinctive fragment. Typos won't match.
-2. **Disambiguate** when several results fit, for example multiple volumes of one Title. Show the candidates with publisher and year and let the user pick. Don't guess.
+1. **Search** with `search-tool`, setting `type` to what you're after (`series`, `issue`, `creator`, `character`, and so on; the enum lists them all). Names match as substrings, so search the shortest distinctive fragment. Typos won't match. `type: issue` matches only an issue's own title, not its series or number, so for "Amazing Spider-Man #1" search the series, then find the number with `get-series-issues-tool`.
+2. **Disambiguate** when several results fit, for example multiple volumes of one Title. Show the candidates with publisher and year and let the user pick. Series results leave out the publisher; `get-tool` (`type: series`) has it. Don't guess.
 3. **Get details** with `get-tool` using the same `type`. `get-series-issues-tool` lists a run's issues, and `get-tool` (`type: issue`) has creators, characters, and `key_issue_reasons`.
 4. **Act** only once the target is unambiguous.
 
@@ -41,6 +41,7 @@ If the user's instructions conflict with anything here, follow the user.
 ## Things to know
 
 - **Pro:** every tool needs a VerseDB Pro subscription, search included. On `pro_required` / HTTP 402, tell the user the MCP needs Pro and don't retry.
+- **Lists and reviews are public.** `create-list-tool` publishes the list for anyone to see unless you pass `is_private: true`. Reviews and series ratings are always public. Tell the user when you make one.
 - **Reviews:** 1 to 5 stars in half-star steps, one review per issue. Check `get-my-reviews-tool` first; if a review exists, use `update-review-tool` with its `review_id`. A whole series takes a stars-only rating (`rate-series-tool`, no text), and rating it again replaces the old rating.
 - **Lists** hold any mix of types. `create-list-tool` takes no type, and `add-list-item-tool` needs an `entity_type` for each item. A few older lists are still pinned to one kind; `open-list-to-any-type-tool` lifts that, and it can't be undone. Smart lists are built from a rule, and `stop-list-rule-updates-tool` freezes their current items so they can be edited by hand (also one-way). Issue items take an optional `variant_id` only when the user means one specific cover. It has to belong to that issue, and an "any cover" item and a specific-cover item can sit on the same list.
 - **Pages:** paged tools return 25 by default (upcoming releases: 50); set `per_page` as high as 100. For "everything in this run", walk the pages. `search-tool` doesn't page, so raise its `limit` (up to 50) or narrow the query.
