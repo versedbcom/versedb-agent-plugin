@@ -2,7 +2,7 @@
 
 Search, catalog, and discover comics through the [VerseDB](https://versedb.com) MCP. It works with both Claude and OpenAI. The plugin bundles the connection along with a few skills and a couple of agents that know how to use the tools.
 
-VerseDB is a comic database covering comics, manga, manhwa, manhua, and bande dessinée. The MCP gives you 34 tools. Two of them do most of the browsing: `search-tool` and `get-tool` take a `type` parameter covering titles, series, issues, creators, characters, publishers, teams, story arcs, events, comic shops, and podcasts. The rest are specialized lookups (trending, upcoming releases, market prices, barcode lookup, key issues, community reviews, series issue lists) and personal tools for your collection, pull list, reading progress, lists, reviews, and profile. Each change has a tool of its own, such as `add-to-collection-tool` or `mark-issue-read-tool`.
+VerseDB is a comic database covering comics, manga, manhwa, manhua, and bande dessinée. The MCP gives you 45 tools. Two of them do most of the browsing: `search-tool` and `get-tool` take a `type` parameter covering titles, series, issues, creators, characters, publishers, teams, story arcs, events, comic shops, and podcasts. The rest are specialized lookups (trending, upcoming releases, market prices, barcode lookup, key issues, community reviews, series issue lists, a creator's credits, a character's appearances) and personal tools for your collection, pull list, reading progress and goal, follows, lists, reviews, stats, recommendations, and profile. Each change has a tool of its own, such as `add-to-collection-tool` or `mark-issue-read-tool`.
 
 ## What you get
 
@@ -17,7 +17,7 @@ The MCP itself connects at `https://versedb.com/mcp/api`. Installing the plugin 
 
 - `reading-order` works out the chronological order for a character, story arc, crossover, creator run, or series.
 - `collection-insights` looks at collection value, gaps in your runs, reading progress, and the key issues you own.
-- `discover-comics` pulls recommendations from trending titles, key issues, and reviews.
+- `discover-comics` pulls recommendations from your own reading and collection, top-rated series, key issues, and reviews.
 - `pull-list-planner` handles upcoming releases, catching up, and tidying your pull list.
 - `quick-catalog` bulk-adds comics to your collection from a pasted list, a series plus a range, or a photo of a cover or barcode.
 - `character-dossier` builds a character profile: first appearance, key issues, affiliations, and where to start.

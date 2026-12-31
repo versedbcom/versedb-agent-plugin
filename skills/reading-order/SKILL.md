@@ -14,9 +14,9 @@ The VerseDB MCP is Pro-only, every tool including search. If a call returns an a
 For a straight start-to-finish path through a character or story arc, use the server's `reading-order-prompt` prompt. Otherwise figure out which of these entry points the request maps to, then search:
 
 - **Story arc or crossover** → `search-tool` (`type: story_arc`) → `get-tool` (`type: story_arc`). Crossovers are stored as story arcs. The record gives the issues in order, across every series, and flags each one `is_tie_in`, `is_prologue` or `is_epilogue`. (`type: event` is conventions and store events, not crossovers.)
-- **A run on a Title** ("the Snyder Batman") → `search-tool` (`type: creator`) for the creator + `search-tool` (`type: series`) for the volume, then `get-series-issues-tool` and filter to issues where that creator has the writer role (`get-tool` (`type: issue`) exposes creator roles).
+- **A run on a Title** ("the Snyder Batman") → `search-tool` (`type: creator`) for the creator + `search-tool` (`type: series`) for the volume, then `get-creator-credits-tool` with that `series_id` and the writer's `role_id` (from `versedb://creator-roles`), `sort: oldest`. That returns exactly the issues they wrote.
 - **A whole series/volume** → `search-tool` (`type: series`) → `get-series-issues-tool`, ordered by issue number.
-- **A character's key moments** → the character record has no issue list, so go through their series: `search-tool` (`type: series`) on the name, `get-series-issues-tool`, then `key_issue_reasons` from `get-tool` (`type: issue`) to flag first appearances, origins and deaths. The story arcs on those issues show the big storylines they're in. If you can't confirm a moment in the data, leave it out rather than adding it from memory.
+- **A character's key moments** → `get-character-issues-tool` (`key_only: true`, `sort: oldest`) lists their first appearances, origins and deaths in order, each with its reason. The story arcs on those issues (`get-tool` (`type: issue`)) show the big storylines they're in. If you can't confirm a moment in the data, leave it out rather than adding it from memory.
 
 If the user names only a Title with several volumes, list the candidate volumes (publisher + year) and ask which one. Search results leave the publisher out; `get-tool` (`type: series`) has it. Don't silently pick.
 

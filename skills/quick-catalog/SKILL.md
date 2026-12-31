@@ -40,8 +40,9 @@ For each entry:
 
 - Show the resolved set as a table (`Series (year) #N, grade/condition`) and the unresolved set separately. Continue with the resolved requested additions without another go-ahead; ask only about ambiguous entries.
 - **Check for duplicates before writing.** If they already own a book, skip it and report it, unless they said they bought another copy.
-- `add-to-collection-tool` per book. Put a raw grade in `condition` (codes like `NM`, `VF+`, `VG`). A number (9.4) goes in `grade_score` and sets the condition. A slabbed book takes `grading_company` too. A specific cover takes `variant_id`.
-- Every call adds another copy, retries included. If an add fails, read the collection before trying again.
+- `add-issues-to-collection-tool` for a plain stack: up to 50 `issue_ids` a call, with one `condition` for all of them if they share it. It adds one copy of each, skips issues they already own, and lists what it added and what it skipped. If `not_attempted` comes back, call it again with those.
+- `add-to-collection-tool` for any book with its own details (a grade, variant, price, notes, custom field) or a second copy. Put a raw grade in `condition` (codes like `NM`, `VF+`, `VG`). A number (9.4) goes in `grade_score` and sets the condition. A slabbed book takes `grading_company` too. A specific cover takes `variant_id`.
+- Every `add-to-collection-tool` call adds another copy, retries included. If an add fails, read the collection before trying again.
 - **Verify after writing** by reading back (`get-my-collection-tool`) that `owned_copies` went up by the expected amount.
 - Walk every page (25 by default; set `per_page` as high as 100, though a user with custom fields gets at most 10 copies) of `get-my-collection-tool` for the dupe check, and of `get-series-issues-tool` for a long range. Page one alone misses books.
 

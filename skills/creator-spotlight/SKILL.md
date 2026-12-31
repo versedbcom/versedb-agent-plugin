@@ -17,10 +17,12 @@ The VerseDB MCP is Pro-only, every tool including search. If a call returns an a
 
 A creator's contribution is **role-scoped**: the same person may write one book and draw another. Group credits by role.
 
-1. Find their series. The creator record gives `issues_count`, `series_count` and only the 10 most recent credits (`recent_issues`, each with its series and role), and no tool lists every credit for a creator. Start from the series in those recent credits. Add the series they're known for with `search-tool` (`type: series`), then fill in each run with `get-series-issues-tool`. Walk every page (25 by default; set `per_page` as high as 100). When your list covers fewer series than `series_count`, say the bibliography is partial.
-2. Separate by role using the credits on `get-tool` (`type: issue`) (writer vs. penciller/inker/colorist/letterer/cover/editor). Use the `versedb://creator-roles` resource for the canonical labels rather than guessing.
-3. Identify **runs**, not scattered single credits. A continuous stretch on one series ("#1–50 of Daredevil") is the unit that matters.
-4. Note recurring **collaborators**, like the artist a writer keeps pairing with, and the **publishers** they work with. Publishers attach to the series, so read them off `get-tool` (`type: series`).
+1. Start with `get-creator-credits-tool` (`by: series`). It lists every series they're credited on, with how many issues, the first and last dates, and their roles there. Walk every page (25 by default; set `per_page` as high as 100). `sort: oldest` reads as a career from the start.
+2. Separate by role (writer vs. penciller/inker/colorist/letterer/cover/editor). The `versedb://creator-roles` resource has the labels and IDs; pass one as `role_id` to get only that role's work. The `roles` on each row still list everything they did there.
+3. Identify **runs**, not scattered single credits. Pass `series_id` to list the exact issues on one series, so you can say "#1–50 of Daredevil" and mean it. Check the numbers before calling a run unbroken.
+4. Note recurring **collaborators**, like the artist a writer keeps pairing with (`get-tool` (`type: issue`) on a few issues of each run shows the full credits), and the **publishers** they work with. Publishers attach to the series, so read them off `get-tool` (`type: series`).
+
+Credits on variant covers alone aren't in the list. Say so for someone known mostly for variants.
 
 ## Present it
 
@@ -29,4 +31,4 @@ A creator's contribution is **role-scoped**: the same person may write one book 
 3. **Full credits by role:** grouped (As writer / As artist / Covers / Editor), runs collapsed into ranges, scannable.
 4. **If you liked X, read Y.** Adjacent picks within their catalog.
 
-End by offering to build a reading list of a chosen run (`create-list-tool`, then `add-list-item-tool`; public unless `is_private: true`, so say so), pull the run into the collection, or hand off to `reading-order` for a deep run.
+End by offering to build a reading list of a chosen run (`create-list-tool`, then `add-list-item-tool`; public unless `is_private: true`, so say so), pull the run into the collection, follow the creator (`follow-tool`, `type: creator`), or hand off to `reading-order` for a deep run.

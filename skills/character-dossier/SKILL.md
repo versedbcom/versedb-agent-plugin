@@ -15,10 +15,10 @@ The VerseDB MCP is Pro-only, every tool including search. If a call returns an a
 
 ## Build the dossier
 
-The character record gives powers, alter ego, `teams`, and appearance counts. It doesn't list issues or story arcs, so you find the books through their series. Walk every page (25 by default; set `per_page` as high as 100) of every issue list; a character with decades of history won't fit on one page.
+The character record gives powers, alter ego, `teams`, appearance counts, and `first_appearance`. `get-character-issues-tool` lists the issues they're in. Walk every page you summarize (25 by default; set `per_page` as high as 100); a character with decades of history won't fit on one page.
 
-- **Notable runs:** `search-tool` (`type: series`) on the character's name finds the books they headline. Pick the earliest volume and the major ones by publisher + year. The results carry no publisher, so pass `publisher_id` or read it off `get-tool` (`type: series`).
-- **First appearance & key issues:** go through the early issues of those series with `get-series-issues-tool`, then read `key_issue_reasons` on each with `get-tool` (`type: issue`): 1st appearance, origin, death, first cover, and so on. `get-key-issue-reasons-tool` tells you how a reason is worded ("First appearance of Punisher") but not which issue has it. Many characters debut outside their own book. If you can't confirm the debut issue in the data, say so. Don't fill it in from memory.
+- **Notable runs:** `get-character-issues-tool` (`by: series`) gives every series they appear in, with a count and dates. A high count can still be a team book, so check with `search-tool` (`type: series`) on their name for the ones they headline. Neither carries a publisher; read it off `get-tool` (`type: series`).
+- **First appearance & key issues:** take the debut from `first_appearance` on the character record. When it's null, `first_appearance_year` may still give the year. `get-character-issues-tool` (`key_only: true`, `sort: oldest`) lists their milestones: 1st appearance, origin, death, and so on. Only reasons tied to this character show up, so a missing one isn't proof it didn't happen. `spoilers_hidden` means the user's own spoiler setting held a reason back; mention that, and don't reveal it. If the data doesn't name the debut, say so. Don't fill it in from memory.
 - **Affiliations:** the `teams` on the character record, with `get-tool` (`type: team`) for detail.
 - **Defining stories:** crossovers are story arcs, so use `search-tool` (`type: story_arc`), then `get-tool` (`type: story_arc`) to check the character is in its `characters` and see which universe it names. The story arcs on each key issue (`get-tool` (`type: issue`)) lead to more. (`type: event` is conventions and store events.)
 - **Creators:** the writers and artists credited most often on the issues you pulled.
@@ -32,4 +32,4 @@ Structure it so it scans:
 4. **Defining stories:** arcs and crossovers, in suggested reading order.
 5. **Where to start:** one series plus issue, or a collected edition. Hand off to the `reading-order` skill for anything complex.
 
-End by offering to save the key issues as a want-list, add them to the user's collection, or build a reading list. New lists are public unless you pass `is_private: true`, so say which it'll be.
+End by offering to save the key issues as a want-list, add them to the user's collection, build a reading list, or follow the character (`follow-tool`, `type: character`). New lists are public unless you pass `is_private: true`, so say which it'll be.
