@@ -11,7 +11,7 @@
       "displayName": "VerseDB: Comic Book Tracker",
       "source": "./",
       "description": "Search, catalog, and discover comics through the VerseDB MCP. Bundles the connection plus skills for reading orders, collection insights, discovery, pull-list planning, quick cataloging, character dossiers, and creator spotlights.",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "author": {
         "name": "VerseDB",
         "email": "hello@versedb.com"
